@@ -1,0 +1,144 @@
+
+page {
+  --blue: #1762d3;
+  --blue-deep: #114bb1;
+  --blue-light: #e6f0ff;
+  --blue-wash: #f2f7ff;
+  --ink: #122b52;
+  --muted-ink: #4d6586;
+  --line: #d6e5fa;
+  --surface: #ffffff;
+  --shadow: 0 8rpx 26rpx rgba(34, 89, 157, 0.09);
+  --blue-gradient: linear-gradient(170deg, #2878ee, #114bb1);
+  background: linear-gradient(180deg, #dceaff 0, #f1f7ff 420rpx, #f5f9ff 100%);
+  color: var(--ink);
+  font-size: 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--surface);
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.title {
+  margin-bottom: 14rpx;
+  color: var(--ink);
+  font-size: 42rpx;
+  font-weight: 750;
+  line-height: 1.24;
+}
+
+.sub-title {
+  margin-bottom: 14rpx;
+  color: var(--ink);
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted-ink);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+button {
+  background: initial;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.btn {
+  height: 82rpx;
+  line-height: 82rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.primary-btn {
+  background: var(--blue-gradient);
+  color: #ffffff;
+}
+
+.gray-btn {
+  background: var(--blue-light);
+  color: var(--blue-deep);
+}
+
+.ui-page-intro {
+  background: linear-gradient(132deg, #f5f9ff, #d5e8ff);
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 23rpx 25rpx;
+}
+
+.menu-card:active {
+  background: var(--blue-wash);
+}
+
+.menu-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-icon,
+.menu-arrow {
+  flex-shrink: 0;
+  background: var(--blue-light);
+  color: var(--blue-deep);
+  text-align: center;
+}
+
+.menu-icon {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 17rpx;
+  font-size: 32rpx;
+  font-weight: 750;
+  line-height: 58rpx;
+}
+
+.menu-arrow {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  font-size: 33rpx;
+  line-height: 37rpx;
+}
+
+.menu-title {
+  margin-bottom: 5rpx;
+  color: var(--ink);
+  font-size: 31rpx;
+  font-weight: 750;
+}
+
+.ui-empty {
+  padding: 48rpx 26rpx;
+  text-align: center;
+}
+

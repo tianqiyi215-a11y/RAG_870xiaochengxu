@@ -1,0 +1,247 @@
+.empty-card {
+  text-align: center;
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.bank-tag {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: var(--blue-light);
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.description-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 18rpx;
+  margin-bottom: 12rpx;
+}
+
+.rename-input {
+  width: 100%;
+  height: 78rpx;
+  border-radius: 18rpx;
+  background: var(--blue-wash);
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.rename-btn {
+  width: 100%;
+  height: 76rpx;
+  border-radius: 999rpx;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 0;
+  margin-top: 22rpx;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.stat-grid {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  background: var(--blue-wash);
+  border-radius: 18rpx;
+  padding: 22rpx 8rpx;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 38rpx;
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--muted-ink);
+}
+
+.record-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.record-row:last-child {
+  border-bottom: none;
+}
+
+.record-label {
+  font-size: 27rpx;
+  color: var(--muted-ink);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.record-value {
+  font-size: 27rpx;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  max-width: 420rpx;
+  word-break: break-all;
+}
+
+.danger-preview-card {
+  border: 2rpx solid #ffe0e0;
+}
+
+.danger-desc {
+  background: #fff0f0;
+  color: #a52b3b;
+  border-radius: 18rpx;
+  padding: 20rpx 22rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  margin-top: 18rpx;
+}
+
+.delete-impact-grid {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.delete-impact-item {
+  flex: 1;
+  background: #fff7f7;
+  border-radius: 16rpx;
+  padding: 18rpx 6rpx;
+  text-align: center;
+}
+
+.impact-num {
+  font-size: 30rpx;
+  color: #a52b3b;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.impact-label {
+  font-size: 24rpx;
+  color: #9b1c1c;
+}
+
+.subject-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.subject-row:last-child {
+  border-bottom: none;
+}
+
+.subject-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6rpx;
+}
+
+.subject-order {
+  font-size: 26rpx;
+  color: var(--muted-ink);
+  flex-shrink: 0;
+}
+
+.chapter-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.chapter-row:last-child {
+  border-bottom: none;
+}
+
+.chapter-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6rpx;
+}
+
+.chapter-count {
+  font-size: 26rpx;
+  color: var(--blue);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.action-card {
+  padding-bottom: 34rpx;
+}
+
+.copy-btn {
+  width: 100%;
+  height: 78rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  background: var(--blue-light);
+  color: var(--blue);
+  padding: 0;
+  margin-bottom: 20rpx;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.delete-btn {
+  width: 100%;
+  height: 78rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  background: #fff0f0;
+  color: #a52b3b;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}

@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="card ui-page-intro">
+    <view class="title">我的</view>
+    <view class="muted">学习设置、题库管理、学习记录管理和题库回收站。</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goStudySettings" role="button">
+    <view class="menu-icon" aria-hidden="true">◷</view>
+    <view class="menu-copy">
+      <view class="menu-title">学习设置</view>
+      <view class="muted">设置考试日期，用于首页倒计时</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goBankManage" role="button">
+    <view class="menu-icon" aria-hidden="true">▤</view>
+    <view class="menu-copy">
+      <view class="menu-title">题库管理</view>
+      <view class="muted">题库导入、题库包管理、科目顺序管理</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goRecordManage" role="button">
+    <view class="menu-icon" aria-hidden="true">≡</view>
+    <view class="menu-copy">
+      <view class="menu-title">学习记录管理</view>
+      <view class="muted">清空顺序、错题、收藏的练习进度或记录</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goRecycleBin" role="button">
+    <view class="menu-icon" aria-hidden="true">↺</view>
+    <view class="menu-copy">
+      <view class="menu-title">题库回收站</view>
+      <view class="muted">查看、恢复或彻底删除已删除的题目</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+</view>

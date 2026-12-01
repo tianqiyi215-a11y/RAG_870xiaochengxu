@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card ui-page-intro">
+    <view class="title">学习设置</view>
+    <view class="muted">设置初试首日，首页会按北京时间计算天数。</view>
+  </view>
+
+  <view class="card">
+    <view class="sub-title">初试日期</view>
+
+    <picker mode="date" value="{{examDate}}" bindchange="onExamDateChange">
+      <view class="date-picker">
+        {{examDate}} ▼
+      </view>
+    </picker>
+
+    <button class="btn primary-btn" bindtap="saveSettings">保存设置</button>
+  </view>
+</view>

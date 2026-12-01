@@ -1,0 +1,173 @@
+<view class="container">
+  <view class="card ui-page-intro">
+    <view class="title">WebDAV 备份与恢复</view>
+    <view class="muted">
+      手动备份本地题库，或按文件名恢复。练习仍从本机读取题库。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-row">
+      <view>
+        <view class="setting-title">启用 WebDAV 备份</view>
+        <view class="muted">开启后，可将完整题库包备份到 WebDAV。</view>
+      </view>
+
+      <switch checked="{{config.enabled}}" color="#1762d3" bindchange="onEnabledChange"></switch>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sub-title">连接配置</view>
+
+    <view class="input-label">WebDAV 地址</view>
+    <input
+      class="input-box"
+      value="{{config.serverUrl}}"
+      placeholder="例如：https://dav.example.com/dav/"
+      bindinput="onServerUrlInput"
+    />
+
+    <view class="input-label">用户名</view>
+    <input
+      class="input-box"
+      value="{{config.username}}"
+      placeholder="请输入 WebDAV 用户名"
+      bindinput="onUsernameInput"
+    />
+
+    <view class="input-label">密码 / 应用密码</view>
+    <view class="password-row">
+      <input
+        class="password-input"
+        password="{{passwordHidden}}"
+        value="{{config.password}}"
+        placeholder="请输入 WebDAV 密码或应用密码"
+        bindinput="onPasswordInput"
+      />
+
+      <view class="password-toggle" bindtap="togglePassword">
+        {{passwordHidden ? '显示' : '隐藏'}}
+      </view>
+    </view>
+
+    <view class="input-label">默认备份目录</view>
+    <view class="readonly-box">
+      {{defaultBackupDir}}
+    </view>
+
+    <view class="backup-desc">
+      用户只需要填写文件名。系统会自动保存到 {{defaultBackupDir}} 目录下。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sub-title">当前状态</view>
+
+    <view class="status-row">
+      <view class="status-label">是否启用</view>
+      <view class="status-value">{{config.enabled ? '已启用' : '未启用'}}</view>
+    </view>
+
+    <view class="status-row">
+      <view class="status-label">配置是否完整</view>
+      <view class="status-value">{{configComplete ? '完整' : '不完整'}}</view>
+    </view>
+
+    <view class="status-row">
+      <view class="status-label">默认备份目录</view>
+      <view class="status-value">{{defaultBackupDir}}</view>
+    </view>
+
+    <view class="status-row">
+      <view class="status-label">密码显示</view>
+      <view class="status-value">{{passwordHidden ? passwordMasked : '明文显示中'}}</view>
+    </view>
+
+    <view class="status-row">
+      <view class="status-label">更新时间</view>
+      <view class="status-value">{{config.updateTime || '-'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sub-title">WebDAV 备份</view>
+
+    <view class="input-label">备份文件名</view>
+    <input
+      class="input-box"
+      value="{{backupFileName}}"
+      placeholder="不填则自动生成，例如：quiz_full_backup_时间.json"
+      bindinput="onBackupFileNameInput"
+    />
+
+    <view class="backup-desc">
+      例如输入 123，实际备份路径为 {{defaultBackupDir}}123.json。
+    </view>
+
+    <button class="test-btn" bindtap="testConnection">
+      测试连接
+    </button>
+
+    <button class="backup-btn" bindtap="backupAllBanks">
+      备份全部本地题库
+    </button>
+
+    <view class="backup-desc">
+      备份内容包含题库本体、答题记录、错题记录、收藏记录、备注记录、顺序练习进度、错题练习进度和收藏夹练习进度。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sub-title">WebDAV 恢复</view>
+
+    <view class="input-label">备份文件名</view>
+    <input
+      class="input-box"
+      value="{{restoreFileName}}"
+      placeholder="例如：123 或 quiz_full_backup_20260508_153000.json"
+      bindinput="onRestoreFileNameInput"
+    />
+
+    <view class="backup-desc">
+      只需要输入文件名。系统会从 {{defaultBackupDir}} 目录下读取，例如输入 123，将读取 {{defaultBackupDir}}123.json。
+    </view>
+
+    <view class="setting-row restore-row">
+      <view>
+        <view class="setting-title">恢复 records 学习记录</view>
+        <view class="muted">开启后会恢复答题、错题、收藏、备注和练习进度。</view>
+      </view>
+
+      <switch checked="{{restoreRecords}}" color="#1762d3" bindchange="onRestoreRecordsChange"></switch>
+    </view>
+
+    <view class="setting-row restore-row">
+      <view>
+        <view class="setting-title">覆盖本地学习记录</view>
+        <view class="muted">关闭时合并记录，开启时会替换本机全部学习记录。</view>
+      </view>
+
+      <switch checked="{{overwriteRecords}}" color="#1762d3" bindchange="onOverwriteRecordsChange"></switch>
+    </view>
+
+    <button class="restore-btn" bindtap="restoreFromWebdav">
+      从 WebDAV 恢复题库
+    </button>
+  </view>
+
+  <view class="card">
+    <button class="save-btn" bindtap="saveConfig">
+      保存配置
+    </button>
+
+    <button class="clear-btn" bindtap="clearConfig">
+      清除配置
+    </button>
+  </view>
+
+  <view wx:if="{{statusText}}" class="card">
+    <view class="sub-title">操作结果</view>
+    <view class="status-text">{{statusText}}</view>
+  </view>
+</view>

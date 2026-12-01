@@ -1,0 +1,75 @@
+
+<view class="container home">
+  <view class="home-hero">
+    <view class="hero-copy">
+      <view class="hero-school">北京化工大学 · 870</view>
+      <view class="hero-title"><text>生物化学</text><text>刷题平台</text></view>
+      <view class="hero-rule"></view>
+    </view>
+    <image class="hero-mascot" src="/assets/kitten-reading.png" mode="aspectFit" aria-hidden="true" />
+  </view>
+
+  <view class="card exam-card">
+    <view class="exam-icon" aria-hidden="true">
+      <view class="exam-calendar"></view>
+    </view>
+    <view class="exam-copy">
+      <view class="exam-label">{{summary.examCountdown.label}}</view>
+      <view class="exam-date">{{summary.examCountdown.dateText}}</view>
+    </view>
+    <view wx:if="{{summary.examCountdown.status === 'upcoming'}}" class="exam-countdown">
+      <text class="exam-days">{{summary.examCountdown.days}}</text>
+      <text class="exam-unit">天</text>
+    </view>
+    <view wx:else class="exam-status">{{summary.examCountdown.statusText}}</view>
+  </view>
+
+  <view class="home-section-title">练习</view>
+  <view class="home-actions">
+    <view class="home-feature" bindtap="goSequence" hover-class="home-pressed" role="button">
+      <view class="home-feature-copy">
+        <view class="home-action-title">顺序练习</view>
+        <view class="home-action-desc">按科目和章节练习</view>
+      </view>
+      <image class="home-action-art" src="/assets/kitten-studying.png" mode="aspectFit" aria-hidden="true" />
+      <view class="home-action-arrow" aria-hidden="true">→</view>
+    </view>
+    <view class="home-feature home-feature-warm" bindtap="goWrong" hover-class="home-pressed" role="button">
+      <view class="home-feature-copy">
+        <view class="home-action-title">错题练习</view>
+        <view class="home-action-desc">集中复盘错题</view>
+      </view>
+      <image class="home-action-art" src="/assets/review-clipboard.png" mode="aspectFit" aria-hidden="true" />
+      <view class="home-action-arrow" aria-hidden="true">→</view>
+    </view>
+  </view>
+
+  <view class="card home-quick">
+    <view class="home-quick-item" bindtap="goFavorite" hover-class="home-pressed" role="button">
+      <text class="quick-icon quick-star" aria-hidden="true">★</text>
+      <text>收藏题目</text>
+    </view>
+    <view class="home-quick-item" bindtap="goMine" hover-class="home-pressed" role="button">
+      <view class="quick-person" aria-hidden="true"></view>
+      <text>我的</text>
+    </view>
+  </view>
+
+  <view class="card home-stats">
+    <view class="sub-title">练习统计</view>
+    <view class="home-stat-row">
+      <view class="home-stat">
+        <view class="home-stat-number">{{summary.todayAnswered}}</view>
+        <view class="home-stat-label">今日做题</view>
+      </view>
+      <view class="home-stat">
+        <view class="home-stat-number">{{summary.totalAnswered}}</view>
+        <view class="home-stat-label">累计做题</view>
+      </view>
+      <view class="home-stat">
+        <view class="home-stat-number">{{summary.accuracyRate}}%</view>
+        <view class="home-stat-label">累计正确率</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+.date-picker {
+  margin-top: 20rpx;
+  margin-bottom: 28rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: var(--blue-light);
+  color: var(--blue-deep);
+  font-size: 34rpx;
+  font-weight: 700;
+}

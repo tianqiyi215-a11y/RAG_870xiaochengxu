@@ -1,0 +1,254 @@
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 22rpx;
+  padding: 22rpx 26rpx 22rpx 28rpx;
+  border: 1rpx solid #f5f9ff;
+  border-radius: 28rpx;
+  background: linear-gradient(132deg, #f1f7ff, #cbe1ff);
+  box-shadow: var(--shadow);
+}
+
+.subject-header-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-header .title {
+  margin-bottom: 12rpx;
+  font-size: 46rpx;
+  font-weight: 850;
+}
+
+.page-header .title::after {
+  display: block;
+  width: 74rpx;
+  height: 6rpx;
+  margin-top: 6rpx;
+  border-radius: 999rpx;
+  background: #f4c347;
+  content: '';
+}
+
+.page-header .muted {
+  font-size: 24rpx;
+}
+
+.subject-hero-art {
+  flex: 0 0 152rpx;
+  width: 152rpx;
+  height: 124rpx;
+}
+
+.subject-page-wrong .page-header {
+  background: linear-gradient(130deg, #fff9e8, #e1efff 74%, #c6e0ff);
+}
+
+.subject-card {
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 25rpx;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.subject-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx;
+}
+
+.subject-entry-icon,
+.fold-icon-wrap {
+  display: flex;
+  flex: 0 0 52rpx;
+  align-items: center;
+  justify-content: center;
+  height: 52rpx;
+  border-radius: 15rpx;
+  background: var(--blue-wash);
+  color: var(--blue);
+}
+
+.subject-entry-icon {
+  font-weight: 750;
+}
+
+.subject-head-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.subject-title {
+  margin-bottom: 7rpx;
+  color: var(--ink);
+  font-size: 33rpx;
+  font-weight: 750;
+  word-break: break-word;
+}
+
+.subject-summary {
+  display: inline-block;
+  padding: 3rpx 11rpx;
+  border-radius: 999rpx;
+  background: var(--blue-light);
+  color: var(--blue-deep);
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.fold-icon {
+  width: 17rpx;
+  height: 17rpx;
+  box-sizing: border-box;
+  border-right: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+  transform: translateY(-3rpx) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.fold-open {
+  transform: translateY(3rpx) rotate(-135deg);
+}
+
+.subject-body {
+  padding: 0 24rpx 24rpx;
+}
+
+.progress-bar,
+.chapter-progress {
+  position: relative;
+  height: 24rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: var(--blue-light);
+}
+
+.progress-bar {
+  margin-bottom: 20rpx;
+}
+
+.progress-track,
+.chapter-progress-track {
+  position: absolute;
+  inset: 0;
+  background: var(--blue-light);
+}
+
+.progress-fill,
+.chapter-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, var(--blue), #72adff);
+}
+
+.progress-text,
+.chapter-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0 11rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--blue-deep);
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.05;
+  transform: translate(-50%, -50%);
+}
+
+.subject-actions {
+  display: flex;
+  gap: 14rpx;
+}
+
+.small-btn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 74rpx;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.primary-small {
+  background: var(--blue-gradient);
+  color: #ffffff;
+}
+
+.gray-small {
+  border: 1rpx solid var(--line);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
+}
+
+.chapter-list {
+  margin-top: 20rpx;
+}
+
+.chapter-item {
+  margin-top: 12rpx;
+  padding: 16rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+  background: var(--blue-wash);
+}
+
+.chapter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+  margin-bottom: 10rpx;
+}
+
+.chapter-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 27rpx;
+  font-weight: 650;
+  word-break: break-word;
+}
+
+.chapter-count {
+  color: var(--blue-deep);
+  font-size: 23rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chapter-progress {
+  height: 20rpx;
+}
+
+.empty-chapter {
+  padding: 28rpx 16rpx;
+  border: 1rpx dashed var(--line);
+  border-radius: 19rpx;
+  background: var(--blue-wash);
+  color: var(--muted-ink);
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.import-bank-btn {
+  margin-top: 20rpx;
+}

@@ -1,0 +1,52 @@
+# 微信开发者工具私有配置
+project.private.config.json
+.project.private.config.json
+project.config.local.json
+
+# 真实 project.config.json 不上传，使用 project.config.example.json 代替
+project.config.json
+
+# 当前开源版暂不包含云函数
+cloudfunctions/
+uploadCloudFunction.sh
+
+# 当前开源版暂不包含 WebDAV 功能代码
+miniprogram/pages/webdavSettings/
+miniprogram/utils/webdavClient.js
+miniprogram/utils/webdavStore.js
+miniprogram/utils/webdavBackupService.js
+
+# 依赖
+node_modules/
+cloudfunctions/**/node_modules/
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境变量与密钥
+.env
+.env.local
+.env.*.local
+
+# 私有资料与真实题库
+private/
+pdfs/
+real-question-banks/
+真实题库/
+考试资料/
+题库原始PDF/
+题库导出/
+
+# 避免误传资料文件
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx

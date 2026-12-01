@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card ui-page-intro">
+    <view class="title">题库管理</view>
+    <view class="muted">
+      导入和管理本地题库。
+    </view>
+  </view>
+
+  <view class="card menu-card" bindtap="goBankImport" role="button">
+    <view class="menu-icon" aria-hidden="true">↓</view>
+    <view class="menu-copy">
+      <view class="menu-title">题库导入</view>
+      <view class="muted">导入 JSON 题库包，支持题目与学习记录</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goSubjectOrder" role="button">
+    <view class="menu-icon" aria-hidden="true">↕</view>
+    <view class="menu-copy">
+      <view class="menu-title">科目顺序管理</view>
+      <view class="muted">调整科目显示顺序，启用或停用科目</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+
+  <view class="card menu-card" bindtap="goLocalBankList" role="button">
+    <view class="menu-icon" aria-hidden="true">▤</view>
+    <view class="menu-copy">
+      <view class="menu-title">本地题库包</view>
+      <view class="muted">查看本机已导入的题库，支持复制 JSON 和删除题库</view>
+    </view>
+    <view class="menu-arrow" aria-hidden="true">›</view>
+  </view>
+</view>

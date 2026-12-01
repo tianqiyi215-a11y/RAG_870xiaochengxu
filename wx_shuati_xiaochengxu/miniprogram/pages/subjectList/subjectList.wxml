@@ -1,0 +1,102 @@
+<view class="container subject-page subject-page-{{mode}}">
+  <view class="page-header">
+    <view class="subject-header-copy">
+      <view class="title">{{pageTitle}}</view>
+      <view class="muted">{{pageDesc}}</view>
+    </view>
+    <image
+      class="subject-hero-art"
+      src="{{mode === 'favorite' ? '/assets/kitten-books.png' : mode === 'wrong' ? '/assets/kitten-reading.png' : '/assets/study-books.png'}}"
+      mode="aspectFit"
+      aria-hidden="true"
+    />
+  </view>
+
+  <view wx:if="{{mode === 'sequence' && subjectList.length === 0}}" class="card ui-empty">
+    <view class="sub-title">暂无可练习的题目</view>
+    <view class="muted">导入 JSON 题库后即可开始练习。</view>
+    <button class="btn primary-btn import-bank-btn" bindtap="goImportBank">导入题库</button>
+  </view>
+
+  <view
+    wx:for="{{subjectList}}"
+    wx:key="subjectId"
+    class="subject-card"
+  >
+    <view
+      class="subject-head"
+      data-id="{{item.subjectId}}"
+      bindtap="toggleSubject"
+      role="button"
+    >
+      <view class="subject-entry-icon" aria-hidden="true">▤</view>
+      <view class="subject-head-left">
+        <view class="subject-title">{{item.subjectName}}</view>
+        <view class="subject-summary">
+          {{countLabel}}：{{item.doneCount}} / {{item.totalCount}}
+        </view>
+      </view>
+
+      <view class="fold-icon-wrap">
+        <view class="fold-icon {{item.expanded ? 'fold-open' : ''}}"></view>
+      </view>
+    </view>
+
+    <view wx:if="{{item.expanded}}" class="subject-body">
+      <view class="progress-bar">
+        <view class="progress-track"></view>
+        <view class="progress-fill" style="{{item.progressStyle}}"></view>
+        <view class="progress-text">{{item.percent}}%</view>
+      </view>
+
+      <view class="subject-actions">
+        <button
+          class="small-btn primary-small"
+          data-id="{{item.subjectId}}"
+          bindtap="startPractice"
+        >
+          {{actionText}}
+        </button>
+
+        <button
+          wx:if="{{mode !== 'sequence'}}"
+          class="small-btn gray-small"
+          data-id="{{item.subjectId}}"
+          bindtap="toggleChapter"
+        >
+          章节详情
+        </button>
+      </view>
+
+      <view wx:if="{{mode === 'sequence' || item.chapterExpanded}}" class="chapter-list">
+        <view
+          wx:for="{{item.chapters}}"
+          wx:for-item="chapter"
+          wx:key="chapterId"
+          class="chapter-item"
+          data-subject-id="{{item.subjectId}}"
+          data-chapter-id="{{chapter.chapterId}}"
+          bindtap="startChapterPractice"
+          role="button"
+        >
+          <view class="chapter-top">
+            <view class="chapter-name">{{chapter.chapterName}}</view>
+            <view class="chapter-count">
+              {{chapter.doneCount}} / {{chapter.totalCount}}
+            </view>
+          </view>
+
+          <view class="chapter-progress">
+            <view class="chapter-progress-track"></view>
+            <view class="chapter-progress-fill" style="{{chapter.progressStyle}}"></view>
+            <view class="chapter-progress-text">{{chapter.percent}}%</view>
+          </view>
+        </view>
+
+        <view wx:if="{{item.chapters.length === 0}}" class="empty-chapter">
+          {{mode === 'favorite' ? '该科目暂无收藏题目' : mode === 'wrong' ? '该科目暂无错题' : '暂无章节数据'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

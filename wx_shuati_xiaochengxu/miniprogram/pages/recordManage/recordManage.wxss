@@ -1,0 +1,56 @@
+.picker-row {
+  height: 86rpx;
+  border-radius: 18rpx;
+  background: var(--blue-wash);
+  padding: 0 24rpx;
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.picker-value {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.block-desc {
+  margin-bottom: 22rpx;
+}
+
+.manage-btn {
+  width: 100%;
+  height: 78rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 18rpx;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.blue-btn {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.orange-btn {
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.favorite-progress-btn {
+  background: var(--blue-light);
+  color: var(--blue-deep);
+}
+
+.light-red-btn {
+  background: #fff0f0;
+  color: #a52b3b;
+}

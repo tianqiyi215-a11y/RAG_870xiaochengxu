@@ -1,0 +1,34 @@
+[
+  {
+    "file": "课本/生物化学（上册）.pdf",
+    "title": "生物化学（上册）",
+    "sha256": "d566c68c9b16971e12b8b44c754866bcf677ef3cb23f2353cc8e14c5c4a3bf53",
+    "first_pdf_page": 16,
+    "last_pdf_page": 620,
+    "first_printed_page": 1
+  },
+  {
+    "file": "课本/生物化学（下册）.pdf",
+    "title": "生物化学（下册）",
+    "sha256": "ed0ed4d5f9f1cd96a1d050cc09284698101ee015ef3fd4aa429cb04f87d4f346",
+    "first_pdf_page": 12,
+    "last_pdf_page": 677,
+    "first_printed_page": 1
+  },
+  {
+    "file": "生化精华知识汇总（乱序版).pdf",
+    "title": "生化精华知识汇总（乱序版）",
+    "sha256": "efa173eb6a94b14b5e6640bb9f898661b8500f12f00ed0134a286fc6ce9917fd",
+    "first_pdf_page": 1,
+    "last_pdf_page": 47,
+    "first_printed_page": 1
+  },
+  {
+    "file": "辅导讲义-无水印.pdf",
+    "title": "辅导讲义",
+    "sha256": "a9958eb7b7d7b94551e05f75b0d34cff8273aa976b541065574070c3f7e0ef97",
+    "first_pdf_page": 3,
+    "last_pdf_page": 159,
+    "first_printed_page": 3
+  }
+]

@@ -1,0 +1,163 @@
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.setting-row > view {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-row switch {
+  flex-shrink: 0;
+}
+
+.setting-title {
+  margin-bottom: 6rpx;
+  color: var(--ink);
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.input-label {
+  margin: 22rpx 0 8rpx;
+  color: var(--ink);
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.input-box,
+.password-row,
+.readonly-box {
+  box-sizing: border-box;
+  border: 1rpx solid var(--line);
+  border-radius: 17rpx;
+  background: var(--blue-wash);
+  color: var(--ink);
+  font-size: 27rpx;
+}
+
+.input-box,
+.readonly-box {
+  min-height: 76rpx;
+  padding: 15rpx 18rpx;
+}
+
+.readonly-box {
+  display: flex;
+  align-items: center;
+  color: var(--blue-deep);
+  word-break: break-word;
+}
+
+.password-row {
+  display: flex;
+  align-items: center;
+  min-height: 76rpx;
+  padding: 0 15rpx 0 18rpx;
+}
+
+.password-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-toggle {
+  flex-shrink: 0;
+  padding: 10rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--blue-light);
+  color: var(--blue-deep);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 13rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.status-row:last-child {
+  border-bottom: 0;
+}
+
+.status-label {
+  flex: 0 0 40%;
+  color: var(--muted-ink);
+}
+
+.status-value {
+  min-width: 0;
+  color: var(--ink);
+  text-align: right;
+  word-break: break-all;
+}
+
+.restore-row {
+  margin-top: 18rpx;
+  padding: 14rpx 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.backup-desc,
+.status-text {
+  margin-top: 14rpx;
+  color: var(--muted-ink);
+  font-size: 25rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.status-text {
+  white-space: pre-wrap;
+}
+
+.test-btn,
+.backup-btn,
+.restore-btn,
+.save-btn,
+.clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 76rpx;
+  box-sizing: border-box;
+  margin-top: 16rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.backup-btn,
+.restore-btn,
+.save-btn {
+  background: var(--blue-gradient);
+  color: #ffffff;
+}
+
+.save-btn {
+  margin-top: 0;
+}
+
+.test-btn {
+  border: 1rpx solid var(--line);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
+}
+
+.clear-btn {
+  background: #fff0f1;
+  color: #a52b3b;
+}

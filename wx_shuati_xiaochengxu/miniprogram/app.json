@@ -1,0 +1,28 @@
+
+{
+  "pages": [
+    "pages/home/home",
+    "pages/subjectList/subjectList",
+    "pages/practice/practice",
+    "pages/mine/mine",
+    "pages/bankManage/bankManage",
+    "pages/bankImport/bankImport",
+    "pages/subjectOrder/subjectOrder",
+    "pages/localBankList/localBankList",
+    "pages/localBankDetail/localBankDetail",
+    "pages/localBankExport/localBankExport",
+    "pages/studySettings/studySettings",
+    "pages/recycleBin/recycleBin",
+    "pages/recordManage/recordManage"
+  ],
+  "window": {
+    "backgroundColor": "#edf5ff",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#dceaff",
+    "navigationBarTitleText": "870 生物化学刷题",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

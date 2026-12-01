@@ -1,0 +1,4 @@
+.menu-card:last-child .menu-icon {
+  background: #ffefc8;
+  color: #825207;
+}

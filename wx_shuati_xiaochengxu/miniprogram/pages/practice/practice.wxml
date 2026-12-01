@@ -1,0 +1,246 @@
+<view class="container practice-page">
+  <view wx:if="{{empty}}" class="card empty-card">
+    <image
+      class="empty-practice-art"
+      src="{{mode === 'favorite' ? '/assets/kitten-favorites.png' : mode === 'wrong' ? '/assets/review-clipboard.png' : '/assets/study-books.png'}}"
+      mode="aspectFit"
+      aria-hidden="true"
+    />
+    <view class="sub-title">{{mode === 'favorite' ? '还没有收藏题目' : '暂无题目'}}</view>
+    <view class="muted">{{emptyText}}</view>
+  </view>
+
+  <view wx:else>
+    <view wx:if="{{recycleView}}" class="recycle-banner">
+      本题已在题库回收站中，当前仅用于查看，不计入学习进度。
+    </view>
+
+    <view class="practice-heading">
+      <view class="meta-row">
+        <view class="practice-subject">{{question.subjectName}}</view>
+        <view class="practice-chapter">{{question.chapterName}}</view>
+      </view>
+      <view class="practice-heading-aside">
+        <image class="practice-heading-art" src="/assets/kitten-studying.png" mode="aspectFit" aria-hidden="true" />
+        <view class="question-index">{{currentIndex + 1}} / {{queue.length}}</view>
+      </view>
+      <view class="practice-meter" aria-hidden="true">
+        <view class="practice-meter-fill" style="width: {{(currentIndex + 1) * 100 / queue.length}}%;"></view>
+      </view>
+    </view>
+
+    <view class="practice-card">
+      <view class="top-row">
+        <view class="type-tag">{{typeText}}</view>
+        <view class="top-tools">
+          <view class="tool-btn card-tool" bindtap="openAnswerCard" role="button" aria-label="打开答题卡">
+            <view class="answer-card-icon">
+              <view class="answer-card-line"></view>
+              <view class="answer-card-line short"></view>
+              <view class="answer-card-line"></view>
+            </view>
+          </view>
+
+          <view class="tool-btn star-tool" bindtap="onToggleFavorite" role="button" aria-label="{{isFavorite ? '取消收藏' : '收藏题目'}}">
+            <view class="star-symbol {{isFavorite ? 'star-on' : 'star-off'}}">
+              {{isFavorite ? '★' : '☆'}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="question-title">
+        {{question.question}}
+      </view>
+
+      <view
+        wx:for="{{displayOptions}}"
+        wx:key="key"
+        class="option-item {{item.selected ? 'option-selected' : ''}} {{item.correct ? 'option-correct' : ''}} {{item.wrong ? 'option-wrong' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectOption"
+      >
+        <view class="option-key">{{item.key}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+
+      <view class="nav-row">
+        <button class="nav-btn gray-nav" bindtap="goPrev">上一题</button>
+
+        <button
+          wx:if="{{recycleView}}"
+          class="nav-btn submitted-nav"
+        >
+          回收站查看
+        </button>
+
+        <button
+          wx:elif="{{!submitted && question.type === 'multiple'}}"
+          class="nav-btn submit-nav"
+          bindtap="onSubmit"
+        >
+          提交答案
+        </button>
+
+        <button
+          wx:elif="{{submitted}}"
+          class="nav-btn submitted-nav"
+        >
+          已提交
+        </button>
+
+        <button class="nav-btn next-nav" bindtap="goNext">下一题</button>
+      </view>
+    </view>
+
+    <view wx:if="{{submitted}}" id="answer-result" class="card result-card">
+      <view class="result-summary {{result.isCorrect ? 'result-summary-right' : 'result-summary-wrong'}}">
+        <view class="result-heading">
+          <image
+            class="result-art"
+            src="{{result.isCorrect ? '/assets/kitten-books.png' : '/assets/review-clipboard.png'}}"
+            mode="aspectFit"
+            aria-hidden="true"
+          />
+          <view class="{{result.isCorrect ? 'result-correct' : 'result-wrong'}}">
+            {{result.isCorrect ? '回答正确' : '回答错误'}}
+          </view>
+        </view>
+        <view class="result-line">本次选择：{{result.userAnswerText}}</view>
+        <view class="result-line">正确答案：{{result.correctAnswerText}}</view>
+        <view wx:if="{{result.previousAnswerText !== '未选择'}}" class="result-line">
+          上次选择：{{result.previousAnswerText}}
+        </view>
+      </view>
+
+      <view class="analysis-block">
+        <view class="sub-title">解析</view>
+        <view class="analysis-text">{{question.analysis || '题库未提供解析'}}</view>
+      </view>
+
+      <view wx:if="{{aiAvailable && !recycleView}}" class="ai-block">
+        <button wx:if="{{aiStatus === 'idle'}}" class="ai-button" bindtap="onViewAiExplanation">查看 AI 解析</button>
+        <button wx:elif="{{aiStatus === 'loading'}}" class="ai-button" loading disabled>正在查找解析依据</button>
+        <view wx:elif="{{aiStatus === 'error'}}">
+          <view class="ai-message">AI 解析加载失败，请重试。</view>
+          <button class="ai-button" bindtap="onViewAiExplanation">重试</button>
+        </view>
+        <view wx:elif="{{aiStatus === 'insufficient'}}" class="ai-message">
+          资料依据不足，暂无法提供本题的 AI 解析。
+        </view>
+        <view wx:elif="{{aiStatus === 'answered'}}">
+          <view class="sub-title">AI 解析</view>
+          <view class="analysis-text">{{aiExplanation.answer}}</view>
+
+          <view class="ai-section">
+            <view class="ai-section-title">{{aiExplanation.evidence.title ? '补充资料依据' : '教材依据'}}</view>
+            <button class="ai-excerpt-toggle" aria-expanded="{{aiExcerptExpanded}}" bindtap="onToggleAiExcerpt">
+              <text wx:if="{{aiExplanation.evidence.title}}">{{aiExplanation.evidence.title}}{{aiExplanation.evidence.printed_page ? ' · 第 ' + aiExplanation.evidence.printed_page + ' 页' : ''}}</text>
+              <text wx:else>课本第 {{aiExplanation.evidence.printed_page}} 页</text>
+              <text>{{aiExcerptExpanded ? '收起摘录' : '展开摘录'}}</text>
+            </button>
+            <view wx:if="{{aiExcerptExpanded}}" class="ai-excerpt">{{aiExplanation.evidence.text}}</view>
+          </view>
+
+          <view class="ai-section">
+            <view class="ai-section-title">相关知识点</view>
+            <view class="ai-point" wx:for="{{aiExplanation.knowledge_points}}" wx:key="*this">
+              <text class="ai-point-dot" aria-hidden="true">•</text>
+              <text>{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="note-block">
+        <view class="note-head">
+          <view class="sub-title note-title">我的备注</view>
+
+          <button
+            class="note-save-inline {{noteSaved ? 'note-save-done' : 'note-save-active'}}"
+            bindtap="onSaveNote"
+          >
+            {{noteSaveText}}
+          </button>
+        </view>
+
+        <textarea
+          class="note-input"
+          value="{{noteInput}}"
+          placeholder="可以记录本题易错点、公式、自己的理解"
+          bindinput="onNoteInput"
+        ></textarea>
+
+        <view wx:if="{{canRemoveWrong}}" class="wrong-remove-area">
+          <button class="remove-wrong-btn" bindtap="onRemoveWrong">
+            移出错题
+          </button>
+        </view>
+
+        <view wx:if="{{!recycleView}}" class="delete-area">
+          <button class="delete-question-btn" bindtap="onDeleteQuestion">
+            删除本题
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showAnswerCard}}" class="card-mask" bindtap="closeAnswerCard">
+    <view class="card-panel" catchtap="noop">
+      <view class="card-panel-head">
+        <view class="card-panel-title">答题卡</view>
+        <view class="card-panel-close" bindtap="closeAnswerCard">关闭</view>
+      </view>
+
+      <view class="card-legend">
+        <view class="legend-item">
+          <view class="legend-dot legend-current"></view>
+          <text>当前</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot legend-right"></view>
+          <text>正确</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot legend-wrong"></view>
+          <text>错误</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot legend-unanswered"></view>
+          <text>未做</text>
+        </view>
+      </view>
+
+      <view class="card-filter-row">
+        <view
+          wx:for="{{answerCardFilterList}}"
+          wx:key="value"
+          class="card-filter-item {{answerCardFilter === item.value ? 'card-filter-active' : ''}}"
+          data-filter="{{item.value}}"
+          bindtap="setAnswerCardFilter"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view wx:if="{{answerCardList.length === 0}}" class="card-filter-empty">
+        当前筛选下暂无题目
+      </view>
+
+      <view wx:else class="card-grid">
+        <view
+          wx:for="{{answerCardList}}"
+          wx:key="questionId"
+          class="card-grid-item {{item.statusClass}}"
+          data-index="{{item.index}}"
+          bindtap="jumpToQuestion"
+        >
+          {{item.number}}
+        </view>
+      </view>
+
+
+    </view>
+  </view>
+</view>
